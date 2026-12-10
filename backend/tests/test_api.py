@@ -53,7 +53,7 @@ def test_client() -> TestClient:
     rate_limiter._buckets.clear()
     test_settings = Settings(
         GEMINI_API_KEY="test-dummy-key",
-        GEMINI_MODEL="gemini-2.5-flash-lite",
+        GEMINI_MODEL="gemini-3.1-flash-lite",
         ALLOWED_ORIGINS="https://portfolio.mohandeszadeh.com,http://localhost:5173",
         RATE_LIMIT_PER_MINUTE=3,
         MAX_INPUT_CHARS=300,

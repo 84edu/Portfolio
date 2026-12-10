@@ -49,5 +49,5 @@ All 5 tools must live in one unified Showcase Hub and share consistent UX and AP
 ## 7. Implementation Workflow
 - Build incrementally in clean, testable vertical slices (Foundation + Tool 1 first, then Tools 2–5).
 - Keep modules small, typed, and separated into `routers/`, `schemas/`, `services/`, `security.py`, and `llm_client.py`.
-- Keep `README.md` up to date with local setup instructions, Cloud Run deployment commands, and webgo `/portfolio` upload steps.
+- Keep `README.md` up to date with local setup instructions, Cloud Run deployment commands, and webgo `/projekte` upload steps.
 - Always develop based on TDD.

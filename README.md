@@ -91,13 +91,13 @@ npm run dev
 ```bash
 gcloud run deploy portfolio-api \
   --source ./backend \
-  --region europe-west3 \
+  --region europe-west1 \
   --platform managed \
   --memory 256Mi \
   --cpu 1 \
   --max-instances 3 \
   --allow-unauthenticated \
-  --set-env-vars="GEMINI_MODEL=gemini-2.5-flash-lite,ALLOWED_ORIGINS=https://portfolio.mohandeszadeh.com,RATE_LIMIT_PER_MINUTE=10,MAX_INPUT_CHARS=4000"
+  --set-env-vars="GEMINI_MODEL=gemini-3.1-flash-lite,ALLOWED_ORIGINS=https://portfolio.mohandeszadeh.com,RATE_LIMIT_PER_MINUTE=10,MAX_INPUT_CHARS=4000"
 ```
 *(Configure `GEMINI_API_KEY` via Secret Manager `--set-secrets=GEMINI_API_KEY=gemini-api-key:latest`.)*
 
