@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
+  CheckCircle2,
   Copy,
   FileText,
+  Lightbulb,
   Loader2,
   RotateCcw,
+  ShieldAlert,
   Sparkles,
   Zap,
 } from 'lucide-react';
@@ -19,34 +22,22 @@ const MIN_CHARS = 30;
 const COLD_START_THRESHOLD_MS = 3000;
 
 const ROLE_OPTIONS = [
-  { value: 'general', label: 'Allgemein / Fachbereich' },
-  { value: 'tech', label: 'Tech, IT & Engineering' },
+  { value: 'general', label: 'Allgemein' },
+  { value: 'tech', label: 'Tech & IT' },
   { value: 'leadership', label: 'Führung & Management' },
 ];
 
-const CATEGORY_STYLES = {
-  bias_risk: {
-    label: 'Bias- / AGG-Risiko',
-    badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  },
-  buzzword: {
-    label: 'Buzzword / Floskel',
-    badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  },
-  ambiguity: {
-    label: 'Unklare Formulierung',
-    badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  },
-  wishful_thinking: {
-    label: 'Anforderungs-Inflation',
-    badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-  },
+const CATEGORY_LABELS = {
+  bias_risk: 'Bias- / AGG-Risiko',
+  buzzword: 'Buzzword / Floskel',
+  ambiguity: 'Unklare Formulierung',
+  wishful_thinking: 'Überladene Anforderung',
 };
 
-const SEVERITY_STYLES = {
-  high: { label: 'Hoch', dot: 'bg-rose-400', text: 'text-rose-300' },
-  medium: { label: 'Mittel', dot: 'bg-amber-400', text: 'text-amber-300' },
-  low: { label: 'Hinweis', dot: 'bg-emerald-400', text: 'text-emerald-300' },
+const SEVERITY_LABELS = {
+  high: 'Priorität: Hoch',
+  medium: 'Priorität: Mittel',
+  low: 'Priorität: Hinweis',
 };
 
 function loadInitialSessionState() {
@@ -59,25 +50,25 @@ function loadInitialSessionState() {
   }
 }
 
-function getScoreTone(score) {
+function getScoreMeta(score) {
   if (score >= 75) {
     return {
-      ring: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
-      bar: 'bg-emerald-500',
-      verdict: 'Klar & einladend',
+      barColor: 'bg-emerald-600',
+      badgeBg: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+      verdict: 'Sehr klar & einladend formuliert',
     };
   }
   if (score >= 50) {
     return {
-      ring: 'text-amber-300 border-amber-500/40 bg-amber-500/10',
-      bar: 'bg-amber-500',
-      verdict: 'Ausbaufähig',
+      barColor: 'bg-amber-500',
+      badgeBg: 'bg-amber-50 border-amber-200 text-amber-800',
+      verdict: 'Solide Basis mit Optimierungspotenzial',
     };
   }
   return {
-    ring: 'text-rose-300 border-rose-500/40 bg-rose-500/10',
-    bar: 'bg-rose-500',
-    verdict: 'Überarbeitungsbedarf',
+    barColor: 'bg-rose-600',
+    badgeBg: 'bg-rose-50 border-rose-200 text-rose-800',
+    verdict: 'Deutlicher Überarbeitungsbedarf',
   };
 }
 
@@ -96,8 +87,8 @@ export default function HrToolView({ tool }) {
 
   const abortControllerRef = useRef(null);
   const coldStartTimerRef = useRef(null);
+  const resultsRef = useRef(null);
 
-  // Sync active inputs and results strictly into browser sessionStorage (zero server persistence).
   useEffect(() => {
     try {
       sessionStorage.setItem(
@@ -105,7 +96,7 @@ export default function HrToolView({ tool }) {
         JSON.stringify({ jobText, roleFocus, result, resultSource })
       );
     } catch {
-      // Ignore storage quota errors in restricted private browsing modes.
+      // Ignore sessionStorage restrictions in private modes.
     }
   }, [jobText, roleFocus, result, resultSource]);
 
@@ -116,7 +107,15 @@ export default function HrToolView({ tool }) {
     };
   }, []);
 
-  // Populate realistic German sample input AND render pre-computed sample output locally (zero LLM call).
+  const scrollToResults = () => {
+    setTimeout(() => {
+      if (resultsRef.current) {
+        resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+  };
+
+  // Instant zero-cost local example preview (0 API calls, 0 ms cold-start wait).
   const handleLoadExample = () => {
     if (abortControllerRef.current) abortControllerRef.current.abort();
     if (coldStartTimerRef.current) clearTimeout(coldStartTimerRef.current);
@@ -128,6 +127,7 @@ export default function HrToolView({ tool }) {
     setRoleFocus(HR_SAMPLE_ROLE_FOCUS);
     setResult(HR_SAMPLE_RESULT);
     setResultSource('sample');
+    scrollToResults();
   };
 
   const handleReset = () => {
@@ -154,7 +154,7 @@ export default function HrToolView({ tool }) {
       setCopiedId(id);
       setTimeout(() => setCopiedId(''), 1800);
     } catch {
-      // Clipboard API unavailable.
+      // Clipboard unavailable.
     }
   };
 
@@ -170,7 +170,7 @@ export default function HrToolView({ tool }) {
     }
     if (trimmed.length > MAX_CHARS) {
       setErrorMessage(
-        `Dein Text ist mit ${trimmed.length} Zeichen etwas zu lang (maximal ${MAX_CHARS} Zeichen erlaubt).`
+        `Dein Text überschreitet mit ${trimmed.length} Zeichen das Limit von ${MAX_CHARS} Zeichen.`
       );
       return;
     }
@@ -183,7 +183,6 @@ export default function HrToolView({ tool }) {
     setIsLoading(true);
     setIsSlowRequest(false);
 
-    // Trigger friendly Cloud Run cold-start transparency message if request exceeds 3 seconds.
     coldStartTimerRef.current = setTimeout(() => {
       setIsSlowRequest(true);
     }, COLD_START_THRESHOLD_MS);
@@ -196,6 +195,7 @@ export default function HrToolView({ tool }) {
       );
       setResult(data);
       setResultSource('live');
+      scrollToResults();
     } catch (err) {
       if (err?.code !== 'ABORTED') {
         setErrorMessage(
@@ -211,113 +211,125 @@ export default function HrToolView({ tool }) {
 
   const charCount = jobText.length;
   const isOverLimit = charCount > MAX_CHARS;
-  const scoreTone = result ? getScoreTone(result.clarity_score) : null;
+  const scoreMeta = result ? getScoreMeta(result.clarity_score) : null;
 
   return (
     <div>
-      {/* Tool Header & Quick Demo Callout */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      {/* Clear Quick-Start Onboarding Banner when empty */}
+      {!jobText && !result && (
+        <div className="mb-6 rounded-[12px] border border-[#e0e7ff] bg-[#eef2ff] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {tool.sliceLabel}
-              </span>
-              <span className="rounded-md bg-slate-950 border border-slate-800 px-2.5 py-0.5 font-mono text-xs text-slate-400">
-                {tool.endpoint}
-              </span>
+            <div className="text-sm font-bold text-[#4f46e5] uppercase tracking-wide">
+              Schnellstart ohne eigenen Text
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">{tool.title}</h2>
-            <p className="mt-1 text-sm text-slate-300 max-w-3xl">{tool.subtitle}</p>
+            <p className="text-[16px] text-[#0f172a] font-medium mt-1">
+              Du hast gerade keine Stellenanzeige griffbereit? Lade mit einem Klick ein realistisches
+              Praxis-Beispiel inklusive fertiger Auswertung.
+            </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleLoadExample}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 px-4 py-2.5 text-sm font-medium text-amber-200 transition-colors cursor-pointer"
-            >
-              <Zap className="h-4 w-4 text-amber-300" />
-              Beispiel laden
-            </button>
-            {(jobText || result) && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2.5 text-sm text-slate-200 transition-colors cursor-pointer"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Zurücksetzen
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={handleLoadExample}
+            className="cd-btn-cta shrink-0"
+          >
+            <Zap className="h-4 w-4" />
+            Beispiel sofort laden
+          </button>
         </div>
+      )}
 
-        {/* Input Form */}
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <label htmlFor="hr-job-text" className="text-sm font-medium text-slate-200">
-              Stellenanzeige oder Anforderungsprofil einfügen
-            </label>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-slate-400 mr-1">Rollen-Fokus:</span>
-              {ROLE_OPTIONS.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setRoleFocus(option.value)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer border ${
-                    roleFocus === option.value
-                      ? 'bg-indigo-600/25 border-indigo-400/50 text-indigo-200'
-                      : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
+      {/* Main Input Card in Corporate Design */}
+      <div className="cd-card">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <h3 className="cd-h3">Stellentext zur Prüfung eingeben</h3>
+              <p className="text-sm text-[#64748b] mt-1">
+                Füge eine komplette Stellenanzeige oder das Anforderungsprofil ein (30 bis 4.000
+                Zeichen).
+              </p>
+            </div>
+
+            {/* Role Lens Selector */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#64748b] mr-1">
+                Bereich:
+              </span>
+              {ROLE_OPTIONS.map((option) => {
+                const active = roleFocus === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setRoleFocus(option.value)}
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold border cursor-pointer ${
+                      active
+                        ? 'bg-[#eef2ff] border-[#4f46e5] text-[#4f46e5]'
+                        : 'bg-white border-[#e2e8f0] text-[#64748b]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="relative">
+          <div>
+            <label htmlFor="hr-job-text" className="sr-only">
+              Stellenanzeige oder Anforderungsprofil
+            </label>
             <textarea
               id="hr-job-text"
               rows={9}
               value={jobText}
               onChange={(e) => setJobText(e.target.value)}
-              placeholder="Füge hier deinen Stellentext oder die Bullet-Points aus dem Anforderungsprofil ein – oder klicke oben rechts auf „Beispiel laden“ für eine sofortige Vorschau ohne Wartezeit..."
-              className="w-full rounded-xl border border-slate-700/90 bg-slate-950/90 px-4 py-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 leading-relaxed resize-y"
+              placeholder="Beispiel: Wir suchen ab sofort einen belastbaren Full-Stack Developer (m/w/d) für unser junges, dynamisches Team ..."
+              className="w-full rounded-xl border border-[#cbd5e1] bg-[#f8fafc] px-4 py-3.5 text-[16px] text-[#0f172a] placeholder:text-[#94a3b8] focus:bg-white focus:border-[#4f46e5] focus:outline-none leading-relaxed resize-y"
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex items-center gap-3 text-xs">
-              <span className={isOverLimit ? 'text-rose-400 font-semibold' : 'text-slate-400'}>
+          {/* Action Bar */}
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748b]">
+              <span className={isOverLimit ? 'text-rose-600 font-bold' : 'font-medium'}>
                 {charCount.toLocaleString('de-DE')} / {MAX_CHARS.toLocaleString('de-DE')} Zeichen
               </span>
-              <span className="text-slate-600">•</span>
-              <span className="text-slate-400">
-                DSGVO-konform: keine Speicherung auf dem Server
-              </span>
+              <span>•</span>
+              <span>DSGVO-konform: Deine Eingabe wird nicht gespeichert</span>
             </div>
 
-            <button
-              type="submit"
-              disabled={isLoading || isOverLimit || jobText.trim().length < MIN_CHARS}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition-all cursor-pointer"
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  KI-Analyse läuft...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-4 w-4" />
-                  Live mit KI prüfen
-                </>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" onClick={handleLoadExample} className="cd-btn-soft">
+                <Zap className="h-4 w-4" />
+                Beispiel laden
+              </button>
+
+              {(jobText || result) && (
+                <button type="button" onClick={handleReset} className="cd-btn-outline">
+                  <RotateCcw className="h-4 w-4" />
+                  Zurücksetzen
+                </button>
               )}
-            </button>
+
+              <button
+                type="submit"
+                disabled={isLoading || isOverLimit || jobText.trim().length < MIN_CHARS}
+                className="cd-btn-cta"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    KI-Analyse läuft...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-4 w-4" />
+                    Stellenanzeige mit KI prüfen
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </form>
 
@@ -325,77 +337,82 @@ export default function HrToolView({ tool }) {
         {isLoading && isSlowRequest && (
           <div
             role="status"
-            className="mt-4 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-4 py-3 text-xs sm:text-sm text-indigo-200 flex items-start gap-3"
+            className="mt-5 rounded-xl border border-[#e0e7ff] bg-[#eef2ff] px-4 py-3.5 text-sm text-[#0f172a] flex items-start gap-3"
           >
-            <Loader2 className="h-4 w-4 animate-spin text-indigo-300 shrink-0 mt-0.5" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#4f46e5] shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold">Cloud-Run Cold-Start aktiv:</span> Der
-              FastAPI-Container wacht gerade aus dem stromsparenden Ruhezustand (Scale-to-Zero) auf.
-              Der erste Live-Aufruf dauert dadurch ein paar Sekunden länger – danach antwortet die
-              API deutlich schneller.
+              <strong className="font-semibold text-[#4f46e5]">
+                Cloud-Run-Server wacht gerade auf:
+              </strong>{' '}
+              Der Backend-Container startet aus dem stromsparenden Ruhezustand (Scale-to-Zero). Der
+              erste Live-Aufruf dauert dadurch wenige Sekunden länger – alle folgenden Aufrufe
+              antworten sofort.
             </div>
           </div>
         )}
 
-        {/* Error Banner */}
+        {/* Error Alert */}
         {errorMessage && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs sm:text-sm text-rose-200 flex items-start gap-3"
+            className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-900 flex items-start gap-3"
           >
-            <AlertTriangle className="h-4 w-4 text-rose-300 shrink-0 mt-0.5" />
+            <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
             <div>{errorMessage}</div>
           </div>
         )}
       </div>
 
-      {/* Results Dashboard */}
+      {/* Analysis Results Dashboard */}
       {result && (
-        <div className="mt-6 space-y-6">
-          {/* Source Indicator Pill */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-2">
+        <div ref={resultsRef} className="mt-10 space-y-8 scroll-mt-24">
+          {/* Result Origin Indicator */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] px-5 py-3.5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">
               {resultSource === 'sample' ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-medium text-amber-200">
-                  <Zap className="h-3.5 w-3.5 text-amber-300" />
-                  Sofort-Vorschau (vorberechnetes Beispiel · 0 API-Calls / 0 ms Cold-Start)
-                </span>
+                <>
+                  <Zap className="h-4 w-4 text-[#4f46e5]" />
+                  <span>
+                    Sofort-Vorschau: Vorberechnetes Praxis-Beispiel (0 API-Kosten · 0 ms Wartezeit)
+                  </span>
+                </>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-medium text-emerald-200">
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
-                  Live-Analyse via FastAPI &amp; Gemini
-                </span>
+                <>
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span>Live-Auswertung durch FastAPI &amp; Google Gemini abgeschlossen</span>
+                </>
               )}
             </div>
             {resultSource === 'sample' && (
-              <span className="text-xs text-slate-400">
-                Tipp: Passe den Text oben beliebig an und klicke auf „Live mit KI prüfen“.
+              <span className="text-xs text-[#64748b]">
+                Du kannst den Text oben beliebig abändern und auf „Stellenanzeige mit KI prüfen“
+                klicken.
               </span>
             )}
           </div>
 
-          {/* Score Overview + Sub-Scores */}
-          <div className="grid gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex items-center gap-5">
+          {/* Score Summary Card */}
+          <div className="cd-card grid gap-8 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center gap-6">
               <div
-                className={`flex h-22 w-22 shrink-0 flex-col items-center justify-center rounded-2xl border-2 ${scoreTone.ring}`}
+                className={`flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border-2 ${scoreMeta.badgeBg}`}
               >
-                <span className="text-2xl font-extrabold">{result.clarity_score}</span>
-                <span className="text-[11px] opacity-80">/ 100</span>
+                <span className="text-3xl font-bold">{result.clarity_score}</span>
+                <span className="text-xs font-semibold">/ 100</span>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-                  Klarheits- &amp; Inklusivitäts-Index
+                <div className="text-xs font-bold uppercase tracking-wider text-[#4f46e5]">
+                  Gesamtbewertung
                 </div>
-                <div className="text-lg font-bold text-white mt-0.5">{scoreTone.verdict}</div>
-                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{result.summary}</p>
+                <h3 className="cd-h3 mt-1">{scoreMeta.verdict}</h3>
+                <p className="cd-body mt-2">{result.summary}</p>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex flex-col justify-center space-y-3.5">
+            <div className="lg:col-span-6 space-y-4 border-t lg:border-t-0 lg:border-l border-[#e2e8f0] pt-6 lg:pt-0 lg:pl-8">
               {[
                 {
-                  label: 'Konkretheit von Aufgaben & Erwartungen',
+                  label: 'Konkretheit von Aufgaben & Tech-Stack',
                   value: result.score_breakdown?.specificity ?? 0,
                 },
                 {
@@ -407,18 +424,16 @@ export default function HrToolView({ tool }) {
                   value: result.score_breakdown?.structure ?? 0,
                 },
               ].map((metric) => {
-                const tone = getScoreTone(metric.value);
+                const m = getScoreMeta(metric.value);
                 return (
                   <div key={metric.label}>
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-300 font-medium">{metric.label}</span>
-                      <span className="font-mono text-slate-200 font-semibold">
-                        {metric.value}/100
-                      </span>
+                    <div className="flex justify-between text-sm mb-1.5">
+                      <span className="font-semibold text-[#0f172a]">{metric.label}</span>
+                      <span className="font-bold text-[#0f172a]">{metric.value} / 100</span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full bg-[#f1f5f9] overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${tone.bar}`}
+                        className={`h-full rounded-full ${m.barColor}`}
                         style={{ width: `${metric.value}%` }}
                       />
                     </div>
@@ -428,140 +443,176 @@ export default function HrToolView({ tool }) {
             </div>
           </div>
 
-          {/* Findings List */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="text-base font-bold text-white">
-                Erkannte Schwachstellen &amp; Formulierungsvorschläge ({result.findings?.length ?? 0})
-              </h3>
-            </div>
+          {/* Detailed Findings in Corporate Design Balken Format (Icon -> H4 -> Body -> Badges) */}
+          <div>
+            <h3 className="cd-h3 mb-5">
+              Gefundene Textstellen &amp; Verbesserungsvorschläge ({result.findings?.length ?? 0})
+            </h3>
 
             {result.findings?.length ? (
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-6 md:grid-cols-2">
                 {result.findings.map((finding, idx) => {
-                  const cat = CATEGORY_STYLES[finding.category] || CATEGORY_STYLES.ambiguity;
-                  const sev = SEVERITY_STYLES[finding.severity] || SEVERITY_STYLES.medium;
+                  const categoryLabel =
+                    CATEGORY_LABELS[finding.category] || 'Formulierungshinweis';
+                  const severityLabel = SEVERITY_LABELS[finding.severity] || 'Priorität: Mittel';
                   const copyKey = `finding-${idx}`;
 
                   return (
                     <div
                       key={`${finding.quote}-${idx}`}
-                      className="rounded-xl border border-slate-800 bg-slate-950/75 p-4 flex flex-col justify-between gap-3"
+                      className="cd-card flex flex-col justify-between"
                     >
-                      <div className="space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span
-                            className={`rounded-md border px-2.5 py-0.5 text-xs font-medium ${cat.badge}`}
-                          >
-                            {cat.label}
-                          </span>
-                          <span className={`inline-flex items-center gap-1.5 text-xs ${sev.text}`}>
-                            <span className={`h-2 w-2 rounded-full ${sev.dot}`} />
-                            Priorität: {sev.label}
-                          </span>
+                      <div>
+                        {/* 1. Icon */}
+                        <div className="mb-[24px] h-[48px] w-[48px] flex items-center justify-start">
+                          <ShieldAlert
+                            className="h-[44px] w-[44px]"
+                            strokeWidth={1.5}
+                            stroke="url(#cd-icon-gradient)"
+                          />
                         </div>
 
-                        <blockquote className="rounded-lg bg-slate-900 border-l-2 border-slate-600 px-3 py-2 text-xs text-slate-300 italic">
+                        {/* 2. H4 Heading */}
+                        <h4 className="cd-h4 mb-2">{categoryLabel}</h4>
+
+                        {/* 3. Body Text (Quote + Explanation + Replacement) */}
+                        <blockquote className="rounded-lg bg-[#f8fafc] border-l-4 border-[#4f46e5] px-3.5 py-2.5 text-[15px] text-[#0f172a] italic mb-3">
                           „{finding.quote}“
                         </blockquote>
 
-                        <p className="text-xs text-slate-300 leading-relaxed">
-                          {finding.explanation}
-                        </p>
+                        <p className="cd-body mb-4">{finding.explanation}</p>
+
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 mb-5">
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                              Bessere Formulierung
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyText(finding.suggestion, copyKey)}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 cursor-pointer"
+                            >
+                              {copiedId === copyKey ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5" />
+                                  Kopiert
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5" />
+                                  Kopieren
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <p className="text-[15px] text-emerald-950 font-medium leading-relaxed">
+                            {finding.suggestion}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                            Bessere Formulierung
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyText(finding.suggestion, copyKey)}
-                            className="inline-flex items-center gap-1 text-[11px] text-emerald-300 hover:text-emerald-200 cursor-pointer"
-                          >
-                            {copiedId === copyKey ? (
-                              <>
-                                <Check className="h-3 w-3" />
-                                Kopiert
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3 w-3" />
-                                Kopieren
-                              </>
-                            )}
-                          </button>
-                        </div>
-                        <p className="text-xs text-emerald-100 leading-relaxed">
-                          {finding.suggestion}
-                        </p>
+                      {/* 4. Badges */}
+                      <div className="flex flex-wrap gap-2">
+                        <span className="cd-badge">{categoryLabel}</span>
+                        <span className="cd-badge">{severityLabel}</span>
                       </div>
                     </div>
                   );
                 })}
               </div>
             ) : (
-              <p className="text-sm text-emerald-300">
-                Keine kritischen Buzzwords oder Bias-Risiken gefunden – deine Anzeige liest sich bereits
-                sehr klar!
-              </p>
+              <div className="cd-card">
+                <p className="cd-body text-emerald-800">
+                  Keine kritischen Buzzwords oder Bias-Risiken erkannt – deine Ausschreibung ist
+                  bereits sehr präzise und inklusiv formuliert!
+                </p>
+              </div>
             )}
           </div>
 
-          {/* Rewritten Excerpt & Actionable Tips */}
-          <div className="grid gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-7 rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-indigo-300" />
-                  <h3 className="text-base font-bold text-white">
-                    Optimierter Textbaustein (Vorher → Nachher)
-                  </h3>
+          {/* Rewritten Excerpt & Quick Wins (both as Corporate Design Balken) */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7 cd-card flex flex-col justify-between">
+              <div>
+                {/* 1. Icon */}
+                <div className="mb-[24px] flex items-center justify-between gap-3">
+                  <FileText
+                    className="h-[44px] w-[44px]"
+                    strokeWidth={1.5}
+                    stroke="url(#cd-icon-gradient)"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleCopyText(result.rewritten_excerpt, 'rewrite')}
+                    className="cd-btn-outline !py-2 !px-3.5 !text-xs"
+                  >
+                    {copiedId === 'rewrite' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        Kopiert
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Text kopieren
+                      </>
+                    )}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopyText(result.rewritten_excerpt, 'rewrite')}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 px-2.5 py-1 text-xs font-medium text-indigo-200 transition-colors cursor-pointer"
-                >
-                  {copiedId === 'rewrite' ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      Kopiert
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Text kopieren
-                    </>
-                  )}
-                </button>
+
+                {/* 2. H4 */}
+                <h4 className="cd-h4 mb-3">Optimierter Textvorschlag (Vorher → Nachher)</h4>
+
+                {/* 3. Body Text */}
+                <p className="cd-body whitespace-pre-line mb-6">{result.rewritten_excerpt}</p>
               </div>
-              <p className="whitespace-pre-line text-sm text-slate-200 leading-relaxed">
-                {result.rewritten_excerpt}
-              </p>
+
+              {/* 4. Badges */}
+              <div className="flex flex-wrap gap-2">
+                <span className="cd-badge">Direkt übernehmbar</span>
+                <span className="cd-badge">AGG-konform</span>
+                <span className="cd-badge">Klare Rollenbeschreibung</span>
+              </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-              <h3 className="text-base font-bold text-white mb-3">
-                Quick-Wins für deine Ausschreibung
-              </h3>
-              <ul className="space-y-2.5">
-                {result.actionable_tips?.map((tip) => (
-                  <li key={tip} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
-                      ✓
-                    </span>
-                    <span className="leading-relaxed">{tip}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="lg:col-span-5 cd-card flex flex-col justify-between">
+              <div>
+                {/* 1. Icon */}
+                <div className="mb-[24px] h-[48px] w-[48px] flex items-center justify-start">
+                  <Lightbulb
+                    className="h-[44px] w-[44px]"
+                    strokeWidth={1.5}
+                    stroke="url(#cd-icon-gradient)"
+                  />
+                </div>
+
+                {/* 2. H4 */}
+                <h4 className="cd-h4 mb-3">Quick-Wins für deine Ausschreibung</h4>
+
+                {/* 3. Body Text */}
+                <ul className="space-y-3 mb-6">
+                  {result.actionable_tips?.map((tip) => (
+                    <li key={tip} className="flex items-start gap-2.5 cd-body">
+                      <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef2ff] text-[#4f46e5] text-xs font-bold">
+                        ✓
+                      </span>
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 4. Badges */}
+              <div className="flex flex-wrap gap-2">
+                <span className="cd-badge">Recruiting-Praxis</span>
+                <span className="cd-badge">Höhere Bewerbungsqualität</span>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Mandatory Under the Hood Architecture Panel */}
+      {/* Mandatory Under the Hood Architecture Section */}
       <UnderTheHoodPanel details={tool.underTheHood} endpoint={tool.endpoint} />
     </div>
   );
