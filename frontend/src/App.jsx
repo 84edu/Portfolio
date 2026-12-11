@@ -8,6 +8,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import ComingSoonToolView from './components/ComingSoonToolView.jsx';
+import ContentToolView from './components/ContentToolView.jsx';
 import HrToolView from './components/HrToolView.jsx';
 import { TOOLS } from './data/toolsConfig.js';
 
@@ -62,6 +63,21 @@ export default function App() {
 
   const activeTool = TOOLS.find((tool) => tool.id === activeToolId) || TOOLS[0];
 
+  const renderActiveWorkspace = () => {
+    if (activeTool.id === 'hr') {
+      return <HrToolView tool={activeTool} />;
+    }
+    if (activeTool.id === 'content') {
+      return <ContentToolView tool={activeTool} />;
+    }
+    return (
+      <ComingSoonToolView
+        tool={activeTool}
+        onBackToLiveTool={() => handleSelectTool('hr')}
+      />
+    );
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white">
       {/* Shared SVG gradient definition matching mohandeszadeh.com icon strokes */}
@@ -74,7 +90,7 @@ export default function App() {
         </defs>
       </svg>
 
-      {/* Header matching mohandeszadeh.com (height 80px/100px, #faf9f6/#f8fafc, 26px nav gap, 1080px container) */}
+      {/* Header matching mohandeszadeh.com with special CTA styling on Kontakt (no hover effect) */}
       <header className="sticky top-0 z-30 bg-[#faf9f6]/95 backdrop-blur-sm shadow-[0_1px_0_rgba(0,0,0,0.1)]">
         <div className="cd-container h-[80px] md:h-[100px] flex items-center justify-between gap-4">
           <div className="flex items-center select-none">
@@ -85,7 +101,7 @@ export default function App() {
             />
           </div>
 
-          <nav aria-label="Hauptnavigation" className="flex items-center gap-[20px] sm:gap-[26px]">
+          <nav aria-label="Hauptnavigation" className="flex items-center gap-[18px] sm:gap-[26px]">
             <a href="#tools" className="cd-header-link">
               Tools
             </a>
@@ -104,7 +120,7 @@ export default function App() {
               href="https://mohandeszadeh.com/#kontakt"
               target="_blank"
               rel="noopener noreferrer"
-              className="cd-header-link"
+              className="cd-btn-header-cta"
             >
               Kontakt
             </a>
@@ -113,8 +129,8 @@ export default function App() {
       </header>
 
       <main className="flex-1 bg-white">
-        {/* Hero Section - 30px module gutter & spacing rhythm from mohandeszadeh.com */}
-        <section className="bg-white pt-[64px] pb-[56px] md:pt-[96px] md:pb-[56px] border-b border-[#e2e8f0]">
+        {/* Hero Section */}
+        <section className="bg-white pt-[64px] md:pt-[110px]">
           <div className="cd-container text-center">
             <div className="cd-section-badge !mb-[30px]">INTERAKTIVES KI-PORTFOLIO</div>
 
@@ -145,19 +161,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 1: Tools Overview (#tools) - exact 56px section padding & 60px heading-to-grid gutter */}
-        <section id="tools" ref={toolsSectionRef} className="cd-section bg-white scroll-mt-[90px]">
+        {/* Section 1: Tools Overview (#tools) - exact 150px distance from Hero */}
+        <section
+          id="tools"
+          ref={toolsSectionRef}
+          className="cd-section-gap bg-white scroll-mt-[80px]"
+        >
           <div className="cd-container">
             <div className="text-center mb-[60px]">
               <div className="cd-section-badge">ÜBERSICHT DER 5 ANWENDUNGEN</div>
               <h2 className="cd-h2 mt-[18px] pb-[10px]">Tools auswählen</h2>
               <p className="cd-body max-w-[760px] mx-auto mt-[20px]">
-                Klicke auf ein Tool, um es direkt darunter im Bereich „Live-Demo“ zu öffnen. Das
-                HR-Tool ist bereits live geschaltet – die weiteren vier folgen schrittweise.
+                Klicke auf ein Tool, um es direkt darunter im Bereich „Live-Demo“ zu öffnen. Zwei
+                Tools sind bereits komplett live – die weiteren drei folgen schrittweise.
               </p>
             </div>
 
-            {/* 2-Column Bordered Card Grid matching mohandeszadeh.com (#skills 2x2 grid with ~48-60px gutter) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-[32px] lg:gap-[56px]">
               {TOOLS.map((tool) => {
                 const IconComponent = ICON_MAP[tool.iconName] || FileSearch;
@@ -174,7 +193,7 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      {/* 1. Icon (64x64 transparent container with brand gradient stroke, 30px bottom gap) */}
+                      {/* 1. Icon */}
                       <div className="mb-[30px] h-[56px] w-[56px] flex items-center justify-start">
                         <IconComponent
                           className="h-[52px] w-[52px]"
@@ -183,16 +202,16 @@ export default function App() {
                         />
                       </div>
 
-                      {/* 2. H4 Heading (18px, #0F172A, 700, 10px bottom padding) */}
+                      {/* 2. H4 Heading */}
                       <h4 className="cd-h4 pb-[10px]">
                         {tool.number}. {tool.cardHeading}
                       </h4>
 
-                      {/* 3. Body Text (17px, #64748B) */}
+                      {/* 3. Body Text */}
                       <p className="cd-body">{tool.cardText}</p>
                     </div>
 
-                    {/* 4. Rectangular Badges (#eff2ff, 1px solid #e2e8f0, #4f46e5, 12px, 3px radius) */}
+                    {/* 4. Badges */}
                     <div className="flex flex-wrap gap-[6px] mt-[26px]">
                       {tool.badges.map((badge) => (
                         <span key={badge} className="cd-badge">
@@ -207,11 +226,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 2: Live-Demo Workspace (#demos) */}
+        {/* Section 2: Live-Demo Workspace (#demos) - exact 150px distance from Tools */}
         <section
           id="demos"
           ref={demosSectionRef}
-          className="cd-section pb-[80px] bg-white border-t border-[#e2e8f0] scroll-mt-[90px]"
+          className="cd-section-gap pb-[96px] md:pb-[150px] bg-white scroll-mt-[80px]"
         >
           <div className="cd-container">
             <div className="text-center mb-[60px]">
@@ -222,19 +241,12 @@ export default function App() {
               <p className="cd-body max-w-[760px] mx-auto mt-[20px]">{activeTool.subtitle}</p>
             </div>
 
-            {activeTool.id === 'hr' ? (
-              <HrToolView tool={activeTool} />
-            ) : (
-              <ComingSoonToolView
-                tool={activeTool}
-                onBackToLiveTool={() => handleSelectTool('hr')}
-              />
-            )}
+            {renderActiveWorkspace()}
           </div>
         </section>
       </main>
 
-      {/* Footer - all links open in a new tab */}
+      {/* Footer - clean user-facing copy, all links open in a new tab */}
       <footer className="border-t border-[#e2e8f0] bg-[#f8fafc]">
         <div className="cd-container py-[48px]">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -291,10 +303,7 @@ export default function App() {
 
           <div className="mt-8 pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#64748b]">
             <span>© {new Date().getFullYear()} Behrooz Mohandeszadeh</span>
-            <span>
-              Split-Hosting: Static React/Vite SPA (webgo /projekte) + FastAPI Container (Google
-              Cloud Run)
-            </span>
+            <span>Python · FastAPI · Google Gemini · React</span>
           </div>
         </div>
       </footer>

@@ -40,7 +40,7 @@ This project separates static delivery from serverless AI inference to minimize 
 | # | Tool | Endpoint | Status |
 |---|------|----------|--------|
 | 1 | **HR-Tool: Stellenanzeigen- & Bias-Check** | `POST /api/hr/check` | Ready (Slice 1) |
-| 2 | **Content-Workflow (SEO & GEO Drafts)** | `POST /api/content/generate` | API Stub Ready |
+| 2 | **Content-Workflow (SEO & GEO Drafts)** | `POST /api/content/generate` | Ready (Slice 2) |
 | 3 | **Haushalts- & Abo-Kosten-Spiegel** | `POST /api/costs/analyze` | API Stub Ready |
 | 4 | **Absurder Entscheidungs- & Ausreden-Generator** | `POST /api/excuses/generate` | API Stub Ready |
 | 5 | **Mini-Story- / Rätsel-Spiel (max. 5 Züge)** | `POST /api/story/turn` | API Stub Ready |

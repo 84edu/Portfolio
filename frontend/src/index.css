@@ -41,10 +41,15 @@
   }
 }
 
-/* Section vertical rhythm matching mohandeszadeh.com (--section-padding: 56px) */
-.cd-section {
-  padding-top: 56px;
-  padding-bottom: 56px;
+/* 150px inter-section spacing matching mohandeszadeh.com */
+.cd-section-gap {
+  padding-top: 96px;
+}
+
+@media (min-width: 768px) {
+  .cd-section-gap {
+    padding-top: 150px;
+  }
 }
 
 /* Corporate Design Typography (mohandeszadeh.com) */
@@ -55,6 +60,25 @@
   color: #0f172a;
   text-decoration: none;
   line-height: 1;
+}
+
+/* Header "Kontakt" CTA - exact gradient, strictly NO hover reaction */
+.cd-btn-header-cta {
+  background-image: linear-gradient(180deg, #4f46e5 0%, #0284c7 100%);
+  background-repeat: no-repeat;
+  color: #ffffff !important;
+  border-width: 0px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .cd-h1 {
@@ -109,7 +133,7 @@
   line-height: 1.7;
 }
 
-/* Primary CTA Button - exact gradient, 3px radius from mohandeszadeh.com, strictly zero hover reaction */
+/* Primary Page CTA Button - exact gradient + 1px letter-spacing on hover (like mohandeszadeh.com) */
 .cd-btn-cta {
   background-image: linear-gradient(180deg, #4f46e5 0%, #0284c7 100%);
   background-repeat: no-repeat;
@@ -126,6 +150,13 @@
   gap: 8px;
   cursor: pointer;
   text-decoration: none;
+  letter-spacing: 0px;
+  transition: letter-spacing 0.25s ease, border-radius 0.25s ease;
+}
+
+.cd-btn-cta:hover:not(:disabled) {
+  letter-spacing: 1px;
+  border-radius: 5px;
 }
 
 .cd-btn-cta:disabled {
@@ -133,7 +164,7 @@
   cursor: not-allowed;
 }
 
-/* Secondary & Neutral Buttons (also without hover reaction) */
+/* Secondary & Neutral Action Buttons */
 .cd-btn-soft {
   background-color: #eef2ff;
   border: 1px solid #e0e7ff;

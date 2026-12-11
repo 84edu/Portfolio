@@ -1,4 +1,4 @@
-// Metadata for all 5 portfolio showcase mini-applications aligned with mohandeszadeh.com Corporate Design.
+// Metadata for all 5 portfolio showcase mini-applications (clean architecture copy, no internal server details).
 
 export const TOOLS = [
   {
@@ -8,7 +8,7 @@ export const TOOLS = [
     cardHeading: 'Stellenanzeigen- & Bias-Check',
     cardText:
       'Prüft Stellentexte auf leere Floskeln, unklare Anforderungen und AGG-/Bias-Risiken und schlägt sofort bessere Formulierungen vor.',
-    badges: ['Live testbar', 'FastAPI', 'Gemini 3.1', 'Pydantic v2'],
+    badges: ['Live testbar', 'FastAPI', 'Google Gemini', 'Pydantic v2'],
     title: 'Stellenanzeigen- & Bias-Check',
     subtitle:
       'Lass eine Stellenanzeige automatisch auf Buzzwords, Unklarheiten und AGG-Risiken prüfen – inklusive konkreter Textverbesserungen.',
@@ -17,9 +17,9 @@ export const TOOLS = [
     iconName: 'FileSearch',
     underTheHood: {
       stack: [
-        'Frontend: Statisches React 19 + Vite Bundle auf webgo (/projekte) mit lokal eingebundener Inter-Schrift und Hash-Navigation',
-        'Backend: Schlanker FastAPI-Container auf Google Cloud Run (~256 MB RAM, 1 Worker, httpx Async-Connection-Pool)',
-        'Sprachmodell: Konfigurierbares Gemini Flash-Lite Modell (GEMINI_MODEL) im strikten JSON-Ausgabemodus',
+        'Frontend: React 19, Vite und Tailwind CSS mit lokal eingebundener Typografie',
+        'Backend: Zustandslose Python-REST-API auf Basis von FastAPI, Pydantic v2 und asynchronem HTTP-Client',
+        'Sprachmodell: Strukturiert angebundenes Google Gemini Flash-Lite Modell im strikten JSON-Ausgabemodus',
       ],
       promptStrategy:
         'Der Stellentext wird als reiner Datenblock innerhalb von <job_posting>-Tags gekapselt (Schutz vor Prompt-Injection). Eine feste DACH-/AGG-Kategorisierung bewertet Buzzwords, Unklarheiten, Bias-Risiken sowie überladene Wunschlisten und liefert direkt einsetzbare Alternativformulierungen.',
@@ -33,8 +33,8 @@ export const TOOLS = [
 }`,
       guardrails: [
         'DSGVO & Stateless: Keine Datenbank, keine Cookies und kein Server-Logging deiner Eingaben; der Zustand liegt nur temporär im Browser (sessionStorage).',
-        'Kosten- & Längenlimits: Strikte Begrenzung über MAX_INPUT_CHARS, hartes maxOutputTokens-Limit und Request-Timeout pro KI-Aufruf.',
-        'Missbrauchsschutz: Gehashtes IP-Rate-Limiting im Arbeitsspeicher sowie Origin- und Client-Header-Prüfung gegen direkte API-Aufrufe.',
+        'Kosten- & Längenlimits: Strikte Begrenzung der Eingabelänge, festes Output-Token-Limit und harter Request-Timeout pro KI-Aufruf.',
+        'Missbrauchsschutz: In-Memory IP-Rate-Limiting sowie Origin- und Client-Header-Prüfung gegen direkte API-Aufrufe.',
       ],
     },
   },
@@ -45,18 +45,35 @@ export const TOOLS = [
     cardHeading: 'SEO- & GEO-Content-Workflow',
     cardText:
       'Erstellt aus einem Thema oder kurzen Stichpunkten eine strukturierte Gliederung samt Entwurf für Suchmaschinen und KI-Antwortsysteme.',
-    badges: ['In Kürze (Slice 2)', 'Multi-Step LLM', 'SEO & GEO'],
+    badges: ['Live testbar', 'Multi-Stage Workflow', 'SEO & GEO', 'Python Quality-Gate'],
     title: 'Strukturierter SEO- & GEO-Content-Workflow',
     subtitle:
-      'Mehrstufiger Entwurfs-Generator für klar gegliederte Fachbeiträge – optimiert für klassische Suchmaschinen und KI-Suchsysteme.',
+      'Mehrstufiger Entwurfs-Generator: Erzeugt aus Thema und Stichpunkten eine Gliederung, einen ausgearbeiteten Entwurf sowie SEO-Metadaten und zitierfähige GEO-Antwortblöcke.',
     endpoint: 'POST /api/content/generate',
-    isLive: false,
+    isLive: true,
     iconName: 'Sparkles',
-    previewFeatures: [
-      'Mehrstufige Pipeline: Gliederung -> Formatierter Entwurf -> SEO- & KI-Suchmaschinen-Check (GEO)',
-      'Lokales Sofort-Beispiel ohne Wartezeit sowie strikte Pydantic-Ausgabevalidierung',
-      'Endpunkt und Security-Guardrails sind im FastAPI-Backend bereits vorbereitet',
-    ],
+    underTheHood: {
+      stack: [
+        'Mehrstufige Architektur: Strukturierte KI-Synthese kombiniert mit einer deterministischen Python-Validierungsstufe (Quality-Gate)',
+        'Backend: FastAPI + Pydantic v2 Schema-Validierung mit strikter Trennung von Gliederung, Entwurf, SEO-Metadaten und GEO-Snippets',
+        'Frontend: React 19 mit 1-Klick-Markdown-Export, Zeichenkorridor-Anzeige und flüchtiger sessionStorage-Verwaltung',
+      ],
+      promptStrategy:
+        'Thema und Stichpunkte werden getrennt in <topic>- und <key_points>-Tags isoliert. Nach der strukturierten JSON-Generierung prüft eine deterministische Python-Stufe Wortanzahl, Lesezeit, Abschnittsstruktur sowie die Einhaltung der SEO-Zeichenkorridore (Meta-Title <= 60 Zeichen, Meta-Description <= 155 Zeichen).',
+      schemaPreview: `{
+  "title": "Beitragstitel",
+  "outline": [{ "heading": "...", "key_takeaway": "..." }],
+  "draft_sections": [{ "heading": "...", "body": "..." }],
+  "seo": { "meta_title": "...", "meta_description": "...", "primary_keyword": "...", "secondary_keywords": ["..."] },
+  "geo": { "direct_answer_snippet": "...", "key_facts": ["..."], "faq_pairs": [{ "question": "...", "answer": "..." }] },
+  "quality_gate": { "word_count": 0, "reading_time_minutes": 1, "meta_title_length": 0, "meta_description_length": 0, "checks_passed": ["..."] }
+}`,
+      guardrails: [
+        'DSGVO & Stateless: Keine Speicherung von Themen, Entwürfen oder Geschäftsnotizen auf dem Server.',
+        'Deterministische Nachprüfung: Zeichenlängen, Wortanzahl und Struktur-Checks werden verlässlich in Python berechnet statt vom Sprachmodell geschätzt.',
+        'Kosten- & Missbrauchsschutz: Strikte Eingabelimits, Token-Obergrenzen, Timeout-Steuerung und IP-Rate-Limiting.',
+      ],
+    },
   },
   {
     id: 'costs',
@@ -65,7 +82,7 @@ export const TOOLS = [
     cardHeading: 'Haushalts- & Abo-Kosten-Spiegel',
     cardText:
       'Ordnet monatliche Fixkosten und Abonnements übersichtlich in Kategorien, berechnet Gesamtsummen exakt nach und zeigt Sparpotenziale.',
-    badges: ['In Kürze (Slice 3)', 'Hybrid KI + Python', 'Zero-Storage'],
+    badges: ['In Kürze', 'Hybrid KI + Python', 'Zero-Storage'],
     title: 'Haushalts- & Abo-Kosten-Spiegel',
     subtitle:
       'Kategorisiert laufende Ausgaben, rechnet Summen deterministisch in Python nach und hebt realistische Einsparpotenziale hervor.',
@@ -85,7 +102,7 @@ export const TOOLS = [
     cardHeading: 'Entscheidungs- & Ausreden-Generator',
     cardText:
       'Kombiniert feste Regelvorgaben mit kreativer KI-Formulierung für humorvolle Alltagsausreden und charmante Entscheidungshilfen.',
-    badges: ['In Kürze (Slice 4)', 'Regel + LLM', 'Prompt-Steering'],
+    badges: ['In Kürze', 'Regel + LLM', 'Prompt-Steering'],
     title: 'Absurder Entscheidungs- & Ausreden-Generator',
     subtitle:
       'Unterhaltsamer Regel- und KI-Generator für originelle Alltagsausreden mit steuerbarem Absurditätsgrad.',
@@ -105,7 +122,7 @@ export const TOOLS = [
     cardHeading: 'Mini-Story- & Detektiv-Spiel',
     cardText:
       'Interaktives Krimi-Szenario, in dem deine Entscheidungen den Fall in maximal 4 bis 5 Spielzügen zu einem klaren Finale führen.',
-    badges: ['In Kürze (Slice 5)', 'Max. 5 Züge', 'Stateless State'],
+    badges: ['In Kürze', 'Max. 5 Züge', 'Stateless State'],
     title: 'Interaktives Mini-Story- & Rätsel-Spiel',
     subtitle:
       'Kompaktes Detektiv-Szenario mit festem Rundendeckel: In maximal 5 Zügen löst du den Fall direkt im Browser.',

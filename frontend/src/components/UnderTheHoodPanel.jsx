@@ -41,7 +41,7 @@ export default function UnderTheHoodPanel({ details, endpoint }) {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-[#0f172a] font-bold text-base">
               <Cpu className="h-5 w-5 text-[#4f46e5]" />
-              <span>Tech-Stack &amp; Split-Hosting</span>
+              <span>Tech-Stack &amp; Systemarchitektur</span>
             </div>
             <ul className="space-y-2.5 text-[15px] text-[#64748b] leading-relaxed">
               {details.stack.map((item) => (

@@ -36,7 +36,7 @@ class Settings(BaseSettings):
         default=20.0, ge=3.0, le=60.0, alias="LLM_TIMEOUT_SECONDS"
     )
     llm_max_output_tokens: int = Field(
-        default=1200, ge=128, le=4096, alias="LLM_MAX_OUTPUT_TOKENS"
+        default=1800, ge=128, le=4096, alias="LLM_MAX_OUTPUT_TOKENS"
     )
 
     enforce_direct_access_guard: bool = Field(

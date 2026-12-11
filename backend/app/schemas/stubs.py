@@ -1,15 +1,6 @@
-"""Preliminary bounded request schemas for Tools 2-5 stub endpoints."""
+"""Preliminary bounded request schemas for Tools 3-5 stub endpoints."""
 
 from pydantic import BaseModel, ConfigDict, Field
-
-
-class ContentGenerateStubRequest(BaseModel):
-    """Bounded request contract for Tool 2: Content Workflow."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    topic: str = Field(..., min_length=3, max_length=500)
-    bullet_points: list[str] = Field(default_factory=list, max_length=12)
 
 
 class CostsAnalyzeStubRequest(BaseModel):

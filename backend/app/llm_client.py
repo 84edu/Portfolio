@@ -85,6 +85,7 @@ class GeminiClient:
                 "temperature": temperature,
                 "maxOutputTokens": effective_max_tokens,
                 "responseMimeType": "application/json",
+                "responseJsonSchema": response_model.model_json_schema(),
             },
         }
         headers = {
@@ -171,6 +172,8 @@ class GeminiClient:
         cleaned_json = _strip_markdown_fences(raw_text)
         try:
             parsed = json.loads(cleaned_json)
+            if isinstance(parsed, list) and len(parsed) == 1 and isinstance(parsed[0], dict):
+                parsed = parsed[0]
             return response_model.model_validate(parsed)
         except (ValueError, ValidationError) as exc:
             logger.warning(

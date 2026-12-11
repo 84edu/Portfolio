@@ -342,11 +342,10 @@ export default function HrToolView({ tool }) {
             <Loader2 className="h-5 w-5 animate-spin text-[#4f46e5] shrink-0 mt-0.5" />
             <div>
               <strong className="font-semibold text-[#4f46e5]">
-                Cloud-Run-Server wacht gerade auf:
+                KI-Service startet aus dem Ruhezustand:
               </strong>{' '}
-              Der Backend-Container startet aus dem stromsparenden Ruhezustand (Scale-to-Zero). Der
-              erste Live-Aufruf dauert dadurch wenige Sekunden länger – alle folgenden Aufrufe
-              antworten sofort.
+              Der erste Live-Aufruf nach einer Pause dauert wenige Sekunden länger – alle folgenden
+              Anfragen antworten sofort.
             </div>
           </div>
         )}
