@@ -13,6 +13,7 @@ import ContentToolView from './components/ContentToolView.jsx';
 import CostsToolView from './components/CostsToolView.jsx';
 import ExcusesToolView from './components/ExcusesToolView.jsx';
 import HrToolView from './components/HrToolView.jsx';
+import StoryToolView from './components/StoryToolView.jsx';
 import { TOOLS } from './data/toolsConfig.js';
 
 const ICON_MAP = {
@@ -78,6 +79,9 @@ export default function App() {
     }
     if (activeTool.id === 'excuses') {
       return <ExcusesToolView tool={activeTool} />;
+    }
+    if (activeTool.id === 'story') {
+      return <StoryToolView tool={activeTool} />;
     }
     return (
       <ComingSoonToolView

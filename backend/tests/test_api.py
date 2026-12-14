@@ -119,19 +119,17 @@ def test_ip_rate_limiting_blocks_excess_requests(test_client: TestClient) -> Non
     assert "Retry-After" in blocked_resp.headers
 
 
-def test_stub_endpoints_and_story_turn_cap(test_client: TestClient) -> None:
-    stub_resp = test_client.post(
-        "/api/story/turn",
-        headers=VALID_HEADERS,
-        json={"turn": 2, "player_action": "Ich untersuche den Schreibtisch.", "history": []},
-    )
-    assert stub_resp.status_code == 501
-    assert stub_resp.json()["error"]["code"] == "TOOL_NOT_IMPLEMENTED"
-
+def test_story_turn_cap_rejects_turn_above_five(test_client: TestClient) -> None:
     invalid_turn_resp = test_client.post(
         "/api/story/turn",
         headers=VALID_HEADERS,
-        json={"turn": 6, "player_action": "Zu viele Züge", "history": []},
+        json={
+            "genre": "detective",
+            "premise": "Ein geheimes Repository wurde um Mitternacht kopiert.",
+            "turn": 6,
+            "player_action": "Zu viele Züge",
+            "history": [],
+        },
     )
     assert invalid_turn_resp.status_code == 422
     assert invalid_turn_resp.json()["error"]["code"] == "INVALID_INPUT"

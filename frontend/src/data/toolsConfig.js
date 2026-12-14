@@ -154,17 +154,39 @@ export const TOOLS = [
     cardHeading: 'Mini-Story- & Detektiv-Spiel',
     cardText:
       'Interaktives Krimi-Szenario, in dem deine Entscheidungen den Fall in maximal 4 bis 5 Spielzügen zu einem klaren Finale führen.',
-    badges: ['In Kürze', 'Max. 5 Züge', 'Stateless State'],
-    title: 'Interaktives Mini-Story- & Rätsel-Spiel',
+    badges: ['Live testbar', 'Max. 5 Züge', 'Stateless State-Machine', 'Pydantic v2'],
+    title: 'Interaktives Mini-Story- & Detektiv-Spiel',
     subtitle:
-      'Kompaktes Detektiv-Szenario mit festem Rundendeckel: In maximal 5 Zügen löst du den Fall direkt im Browser.',
+      'Spiele einen kompakten Tech-Krimi oder ein Krisen-Szenario: Deine Entscheidungen steuern den Verlauf über exakt fünf dramaturgisch geführte Runden bis zur definitiven Auflösung.',
     endpoint: 'POST /api/story/turn',
-    isLive: false,
+    isLive: true,
     iconName: 'Compass',
-    previewFeatures: [
-      'Stateless Multi-Turn-Design: Der gesamte Spielstand bleibt ausschließlich im Browser (sessionStorage)',
-      'Serverseitig erzwungenes Rundenlimit (1..5 Züge) verhindert endlose Konversationsschleifen',
-      'Gezielter Spannungsbogen mit garantiertem Abschluss in der letzten Runde',
-    ],
+    underTheHood: {
+      stack: [
+        'Stateless Multi-Turn State-Machine: Der gesamte Spielverlauf und die Indizien-Akte leben ausschließlich im Browser (sessionStorage) – das Backend benötigt keinerlei Session-Datenbank',
+        'Dramaturgie-Steuerung in Python: Jeder Zug (1 bis 5) injiziert eine feste Spannungsbogen-Phase (Auftakt -> Widerspruch -> Wendepunkt -> Showdown -> Definitives Finale)',
+        'Backend: FastAPI + Pydantic v2 mit strikter Invarianten-Prüfung (turn == len(history) + 1) und Constrained-JSON-Decoding',
+      ],
+      promptStrategy:
+        'Anstatt den gesamten bisherigen Volltext in jeder Runde erneut an das Sprachmodell zu senden, komprimiert jede Runde ihr Ergebnis in ein kurzes history_summary-Digest. Das hält Latenz und Token-Verbrauch über alle 5 Züge konstant niedrig und erzwingt in Runde 5 garantiert ein abgeschlossenes Finale ohne offene Cliffhanger.',
+      schemaPreview: `{
+  "turn": 1..5,
+  "max_turns": 5,
+  "remaining_turns": 0..4,
+  "phase_label": "Zug X / 5 · ...",
+  "scene_title": "...",
+  "narrative": "Szenentext in Du-Perspektive",
+  "discovered_clue": "Neues Indiz",
+  "history_summary": "Kompaktes Runden-Digest",
+  "choices": ["Option 1", "Option 2", "Option 3"],
+  "is_ending": false,
+  "ending_verdict": "Auflösung in Runde 5"
+}`,
+      guardrails: [
+        'DSGVO & Stateless: Keinerlei Speicherung von Spielständen oder freien Texteingaben auf dem Server.',
+        'Harter Kosten- & Rundendeckel: Pydantic und Python blockieren jeden Aufruf oberhalb von Zug 5 sowie manipulierte Verlaufslisten.',
+        'Missbrauchsschutz: Strikte Zeichenlimits, festes Output-Token-Limit (max. 1.000 Tokens), Request-Timeout und IP-Rate-Limiting.',
+      ],
+    },
   },
 ];
