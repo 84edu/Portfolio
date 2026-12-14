@@ -1,22 +1,22 @@
-# Project Rules: AI Portfolio Hub (`portfolio.mohandeszadeh.com`)
+# Project Rules: AI Tools Hub (`tools.mohandeszadeh.com`)
 
 ## 1. Project Overview & Goal
 - **Repository:** `Portfolio`
-- **Live URL:** `https://portfolio.mohandeszadeh.com` (linked from `https://mohandeszadeh.com`)
+- **Live URL:** `https://tools.mohandeszadeh.com` (linked from `https://mohandeszadeh.com`)
 - **Audience:** HR, Recruiters, and CTOs evaluating practical AI Engineering & Full-Stack skills (Python, FastAPI, React, JavaScript, Prompt Engineering, Structured LLM Workflows and so on).
 - **Language Policy:**
   - All user-facing UI text, explanations, and chat responses to the developer must be in **German** in du-style.
   - All source code, identifiers, comments, docstrings, commit messages, and technical logs must be in **English**.
 
 ## 2. Split-Hosting Architecture (Strict Constraint)
-- **Frontend (`frontend/`):** Static SPA build (`React + Vite + Tailwind CSS`) deployed into the `/projekte` directory on **webgo Shared Hosting** (SSL enabled, PHP Advanced Security 8.3).
+- **Frontend (`frontend/`):** Static SPA build (`React + Vite + Tailwind CSS`) deployed into the `/tools` directory on **webgo Shared Hosting** (SSL enabled, PHP Advanced Security 8.3).
   - Do NOT assume a Node.js runtime or custom Nginx reverse proxy on webgo.
   - Use state-based view switching or hash routing (`#/...`) so page reloads never fail with 404 on Apache/webgo without custom rewrite dependencies.
   - Configure backend URL exclusively via `VITE_API_BASE_URL`.
 - **Backend (`backend/`):** Lightweight **FastAPI** application packaged as a Docker container and deployed on **Google Cloud Run** (To-Do).
   - Must bind to `0.0.0.0` using the `PORT` environment variable (`${PORT:-8000}`).
   - Optimize dependencies and worker count for a strict **~256 MB RAM** memory footprint.
-  - Configure `CORSMiddleware` to allow `https://portfolio.mohandeszadeh.com` and `http://localhost:5173`.
+  - Configure `CORSMiddleware` to allow `https://tools.mohandeszadeh.com` and `http://localhost:5173`.
 
 ## 3. Stateless & GDPR-First Design
 - **Zero Persistence:** No database (no SQLite, Postgres, Redis) and no server-side logging of user prompts or personal inputs.
@@ -49,5 +49,5 @@ All 5 tools must live in one unified Showcase Hub and share consistent UX and AP
 ## 7. Implementation Workflow
 - Build incrementally in clean, testable vertical slices (Foundation + Tool 1 first, then Tools 2–5).
 - Keep modules small, typed, and separated into `routers/`, `schemas/`, `services/`, `security.py`, and `llm_client.py`.
-- Keep `README.md` up to date with local setup instructions, Cloud Run deployment commands, and webgo `/projekte` upload steps.
+- Keep `README.md` up to date with local setup instructions, Cloud Run deployment commands, and webgo `/tools` upload steps.
 - Always develop based on TDD.

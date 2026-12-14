@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     gemini_model: str = Field(default="gemini-3.1-flash-lite", alias="GEMINI_MODEL")
 
     allowed_origins: str = Field(
-        default="https://portfolio.mohandeszadeh.com,http://localhost:5173",
+        default="https://tools.mohandeszadeh.com,http://localhost:5173",
         alias="ALLOWED_ORIGINS",
     )
     rate_limit_per_minute: int = Field(

@@ -1,8 +1,8 @@
-# AI Portfolio Hub (`portfolio.mohandeszadeh.com`)
+# AI Tools Hub (`tools.mohandeszadeh.com`)
 
 Interactive AI Engineering & Full-Stack Showcase featuring five stateless, production-hardened mini-applications built with **FastAPI**, **Pydantic v2**, **Google Gemini**, **React**, **Vite**, and **Tailwind CSS**.
 
-Live target: `https://portfolio.mohandeszadeh.com` (linked from `https://mohandeszadeh.com`).
+Live target: `https://tools.mohandeszadeh.com` (linked from `https://mohandeszadeh.com`).
 
 ---
 
@@ -10,7 +10,7 @@ Live target: `https://portfolio.mohandeszadeh.com` (linked from `https://mohande
 
 This project separates static delivery from serverless AI inference to minimize hosting costs while maintaining strict security and memory bounds:
 
-1. **Frontend (`frontend/` -> webgo Shared Hosting `/projekte`):**
+1. **Frontend (`frontend/` -> webgo Shared Hosting `/tools`):**
    - Pure static SPA build (`React + Vite + Tailwind CSS`) with relative asset paths (`base: './'`).
    - Uses hash-synced view switching (`#hr`, `#content`, `#costs`, `#excuses`, `#story`) so page reloads never trigger 404 errors on Apache/webgo without custom rewrite rules or a Node.js runtime.
    - Communicates with the backend exclusively via `VITE_API_BASE_URL`.
@@ -97,11 +97,11 @@ gcloud run deploy portfolio-api \
   --cpu 1 \
   --max-instances 3 \
   --allow-unauthenticated \
-  --set-env-vars="GEMINI_MODEL=gemini-3.1-flash-lite,ALLOWED_ORIGINS=https://portfolio.mohandeszadeh.com,RATE_LIMIT_PER_MINUTE=10,MAX_INPUT_CHARS=4000"
+  --set-env-vars="GEMINI_MODEL=gemini-3.1-flash-lite,ALLOWED_ORIGINS=https://tools.mohandeszadeh.com,RATE_LIMIT_PER_MINUTE=10,MAX_INPUT_CHARS=4000"
 ```
 *(Configure `GEMINI_API_KEY` via Secret Manager `--set-secrets=GEMINI_API_KEY=gemini-api-key:latest`.)*
 
-### Frontend -> webgo Shared Hosting (`/projekte`)
+### Frontend -> webgo Shared Hosting (`/tools`)
 
 1. Build the static bundle pointing to the Cloud Run service URL:
    ```powershell
@@ -109,4 +109,4 @@ gcloud run deploy portfolio-api \
    $env:VITE_API_BASE_URL="https://<your-cloud-run-service>.a.run.app"
    npm run build
    ```
-2. Upload the contents of `frontend/dist/` via SFTP into the `/projekte` directory mapped to `https://portfolio.mohandeszadeh.com`.
+2. Upload the contents of `frontend/dist/` via SFTP into the `/tools` directory mapped to `https://tools.mohandeszadeh.com`.

@@ -7,6 +7,7 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
+import BackToTopButton from './components/BackToTopButton.jsx';
 import ComingSoonToolView from './components/ComingSoonToolView.jsx';
 import ContentToolView from './components/ContentToolView.jsx';
 import HrToolView from './components/HrToolView.jsx';
@@ -132,16 +133,16 @@ export default function App() {
         {/* Hero Section */}
         <section className="bg-white pt-[64px] md:pt-[110px]">
           <div className="cd-container text-center">
-            <div className="cd-section-badge !mb-[30px]">INTERAKTIVES KI-PORTFOLIO</div>
+            <div className="cd-section-badge !mb-[30px]">INTERAKTIVE KI-TOOLS</div>
 
             <h1 className="cd-h1 max-w-[780px] mx-auto pb-[10px]">
               KI-Workflows &amp; Full-Stack-Tools direkt im Browser testen
             </h1>
 
             <p className="cd-body max-w-[760px] mx-auto mt-[20px]">
-              Ohne Anmeldung und 100 % DSGVO-konform: Wähle unten eines der fünf Praxis-Tools aus,
-              lade mit einem Klick ein fertiges Beispiel oder teste live mit eigenen Eingaben auf
-              Basis von Python (FastAPI), Google Gemini und React.
+              Ohne Anmeldung und 100 % DSGVO-konform: Wähle unten eines der Praxis-Tools aus, lade
+              mit einem Klick ein fertiges Beispiel oder teste live mit eigenen Eingaben auf Basis
+              von Python (FastAPI), Google Gemini und React.
             </p>
 
             <div className="mt-[30px] flex justify-center">
@@ -169,11 +170,10 @@ export default function App() {
         >
           <div className="cd-container">
             <div className="text-center mb-[60px]">
-              <div className="cd-section-badge">ÜBERSICHT DER 5 ANWENDUNGEN</div>
-              <h2 className="cd-h2 mt-[18px] pb-[10px]">Tools auswählen</h2>
+              <div className="cd-section-badge">ÜBERSICHT DER ANWENDUNGEN</div>
+              <h2 className="cd-h2 mt-[18px] pb-[10px]">Tool auswählen</h2>
               <p className="cd-body max-w-[760px] mx-auto mt-[20px]">
-                Klicke auf ein Tool, um es direkt darunter im Bereich „Live-Demo“ zu öffnen. Zwei
-                Tools sind bereits komplett live – die weiteren drei folgen schrittweise.
+                Klicke auf ein Tool, um es direkt darunter im Bereich „Live-Demo“ zu öffnen.
               </p>
             </div>
 
@@ -307,6 +307,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {/* Floating Scroll-Progress Back to Top Control */}
+      <BackToTopButton />
     </div>
   );
 }

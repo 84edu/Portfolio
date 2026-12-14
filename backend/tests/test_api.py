@@ -54,7 +54,7 @@ def test_client() -> TestClient:
     test_settings = Settings(
         GEMINI_API_KEY="test-dummy-key",
         GEMINI_MODEL="gemini-3.1-flash-lite",
-        ALLOWED_ORIGINS="https://portfolio.mohandeszadeh.com,http://localhost:5173",
+        ALLOWED_ORIGINS="https://tools.mohandeszadeh.com,http://localhost:5173",
         RATE_LIMIT_PER_MINUTE=3,
         MAX_INPUT_CHARS=300,
     )

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 // Relative base ('./') ensures static assets resolve both on root subdomains
-// (portfolio.mohandeszadeh.com) and subfolder deployments (/projekte) on webgo Apache.
+// (tools.mohandeszadeh.com) and subfolder deployments (/tools) on webgo Apache.
 export default defineConfig({
   base: './',
   envDir: '..',

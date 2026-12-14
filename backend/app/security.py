@@ -127,7 +127,7 @@ def verify_inference_access(
                 code="DIRECT_ACCESS_FORBIDDEN",
                 user_message=(
                     "Direkter API-Zugriff ist deaktiviert. Bitte nutze die Anwendungen direkt über "
-                    "den AI Portfolio Hub."
+                    "tools.mohandeszadeh.com."
                 ),
             )
 
