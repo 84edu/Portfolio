@@ -1,0 +1,258 @@
+// Pre-computed local German sample for Tool 3 ("Beispiel laden" - zero API calls, instant preview).
+
+export const COSTS_SAMPLE_INPUT = {
+  monthlyNetIncome: '3200',
+  rawExpenses: `Warmmiete inkl. Nebenkosten: 1.080 € mtl.
+Stromabschlag: 92 € pro Monat
+Glasfaser-Internet & Festnetz: 49,90 € / Monat
+Mobilfunkvertrag Unlimited: 44,95 € mtl.
+Netflix Standard: 13,99 €
+Disney+ Abo: 10,99 € monatlich
+Spotify Duo: 14,99 € mtl.
+ChatGPT Plus: 22 € / Monat
+Cloud-Speicher: 99 € jährlich
+Rundfunkbeitrag (GEZ): 55,08 € pro Quartal
+Kfz-Versicherung Vollkasko: 780 € pro Jahr
+Privathaftpflicht: 66 € im Jahr
+Deutschlandticket: 58 € mtl.
+Fitnessstudio Premium (kaum genutzt): 54,90 € monatlich`,
+};
+
+export const COSTS_SAMPLE_RESULT = {
+  summary:
+    'Deine monatlichen Fixkosten liegen bei 1.538,83 € (48,1 % deines Nettoeinkommens) – ein gesunder Grundwert. Gleichzeitig stecken über 5.285 € pro Jahr in kündbaren Verträgen und Abos: Vor allem beim ungenutzten Fitnessstudio, dem teuren Unlimited-Mobilfunktarif und parallelen Streaming-Diensten lassen sich realistisch rund 1.284 € pro Jahr einsparen.',
+  totals: {
+    total_monthly: 1538.83,
+    total_yearly: 18465.96,
+    subscriptions_monthly: 440.47,
+    subscriptions_yearly: 5285.64,
+    subscription_count: 12,
+    potential_monthly_savings: 106.99,
+    potential_yearly_savings: 1283.88,
+    income_ratio_percent: 48.1,
+  },
+  category_breakdown: [
+    {
+      category: 'housing_energy',
+      label: 'Wohnen, Strom & Internet',
+      monthly_total: 1266.85,
+      yearly_total: 15202.2,
+      share_percent: 82.3,
+      item_count: 4,
+    },
+    {
+      category: 'subscriptions_media',
+      label: 'Streaming, Software & Medien',
+      monthly_total: 88.58,
+      yearly_total: 1062.96,
+      share_percent: 5.8,
+      item_count: 6,
+    },
+    {
+      category: 'insurance_finance',
+      label: 'Versicherungen & Vorsorge',
+      monthly_total: 70.5,
+      yearly_total: 846.0,
+      share_percent: 4.6,
+      item_count: 2,
+    },
+    {
+      category: 'mobility',
+      label: 'Mobilität, Auto & ÖPNV',
+      monthly_total: 58.0,
+      yearly_total: 696.0,
+      share_percent: 3.8,
+      item_count: 1,
+    },
+    {
+      category: 'lifestyle_other',
+      label: 'Freizeit, Sport & Sonstiges',
+      monthly_total: 54.9,
+      yearly_total: 658.8,
+      share_percent: 3.6,
+      item_count: 1,
+    },
+  ],
+  items: [
+    {
+      name: 'Warmmiete inkl. Nebenkosten',
+      raw_amount: 1080.0,
+      billing_cycle: 'monthly',
+      monthly_amount: 1080.0,
+      yearly_amount: 12960.0,
+      category: 'housing_energy',
+      is_subscription: false,
+      optimization_flag: 'ok',
+      saving_tip: 'Solider Wohnkostenanteil gemessen am Nettoeinkommen.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Stromabschlag',
+      raw_amount: 92.0,
+      billing_cycle: 'monthly',
+      monthly_amount: 92.0,
+      yearly_amount: 1104.0,
+      category: 'housing_energy',
+      is_subscription: true,
+      optimization_flag: 'review',
+      saving_tip:
+        'Ein jährlicher Stromanbieter-Vergleich mit Neukundenbonus senkt den Abschlag oft um 12–15 € mtl.',
+      estimated_monthly_saving: 14.0,
+    },
+    {
+      name: 'Kfz-Versicherung Vollkasko',
+      raw_amount: 780.0,
+      billing_cycle: 'yearly',
+      monthly_amount: 65.0,
+      yearly_amount: 780.0,
+      category: 'insurance_finance',
+      is_subscription: true,
+      optimization_flag: 'review',
+      saving_tip:
+        'Kilometerleistung, Werkstattbindung und Tarifwechsel vor dem 30.11. prüfen.',
+      estimated_monthly_saving: 12.0,
+    },
+    {
+      name: 'Deutschlandticket',
+      raw_amount: 58.0,
+      billing_cycle: 'monthly',
+      monthly_amount: 58.0,
+      yearly_amount: 696.0,
+      category: 'mobility',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Bei regelmäßiger ÖPNV-Nutzung preislich kaum zu schlagen.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Fitnessstudio Premium',
+      raw_amount: 54.9,
+      billing_cycle: 'monthly',
+      monthly_amount: 54.9,
+      yearly_amount: 658.8,
+      category: 'lifestyle_other',
+      is_subscription: true,
+      optimization_flag: 'high_potential',
+      saving_tip:
+        'Kaum genutzte Mitgliedschaft: Kündigen oder auf einen flexiblen Basis-Tarif umstellen.',
+      estimated_monthly_saving: 35.0,
+    },
+    {
+      name: 'Glasfaser-Internet & Festnetz',
+      raw_amount: 49.9,
+      billing_cycle: 'monthly',
+      monthly_amount: 49.9,
+      yearly_amount: 598.8,
+      category: 'housing_energy',
+      is_subscription: true,
+      optimization_flag: 'review',
+      saving_tip:
+        'Prüfe nach Ablauf der Mindestlaufzeit, ob eine kleinere Bandbreite (z. B. 100/250 Mbit/s) ausreicht.',
+      estimated_monthly_saving: 10.0,
+    },
+    {
+      name: 'Mobilfunkvertrag Unlimited',
+      raw_amount: 44.95,
+      billing_cycle: 'monthly',
+      monthly_amount: 44.95,
+      yearly_amount: 539.4,
+      category: 'housing_energy',
+      is_subscription: true,
+      optimization_flag: 'high_potential',
+      saving_tip:
+        'Tatsächlichen Datenverbrauch im Smartphone prüfen: 30–50 GB Allnet-Tarife kosten meist unter 20 €.',
+      estimated_monthly_saving: 25.0,
+    },
+    {
+      name: 'ChatGPT Plus',
+      raw_amount: 22.0,
+      billing_cycle: 'monthly',
+      monthly_amount: 22.0,
+      yearly_amount: 264.0,
+      category: 'subscriptions_media',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Bei täglichem produktivem Einsatz im Beruf klarer Mehrwert.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Rundfunkbeitrag (GEZ)',
+      raw_amount: 55.08,
+      billing_cycle: 'quarterly',
+      monthly_amount: 18.36,
+      yearly_amount: 220.32,
+      category: 'subscriptions_media',
+      is_subscription: false,
+      optimization_flag: 'ok',
+      saving_tip: 'Gesetzlicher Pflichtbeitrag pro Wohnung.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Spotify Duo',
+      raw_amount: 14.99,
+      billing_cycle: 'monthly',
+      monthly_amount: 14.99,
+      yearly_amount: 179.88,
+      category: 'subscriptions_media',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Duo-Tarif teilt die Kosten bereits effizient auf zwei Personen auf.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Netflix Standard',
+      raw_amount: 13.99,
+      billing_cycle: 'monthly',
+      monthly_amount: 13.99,
+      yearly_amount: 167.88,
+      category: 'subscriptions_media',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Als primärer Video-Streaming-Dienst eingeplant.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Disney+ Abo',
+      raw_amount: 10.99,
+      billing_cycle: 'monthly',
+      monthly_amount: 10.99,
+      yearly_amount: 131.88,
+      category: 'subscriptions_media',
+      is_subscription: true,
+      optimization_flag: 'high_potential',
+      saving_tip:
+        'Paralleles Zweit-Streaming: Monatsweise im Wechsel mit Netflix buchen statt dauerhaft doppelt zu zahlen.',
+      estimated_monthly_saving: 10.99,
+    },
+    {
+      name: 'Cloud-Speicher',
+      raw_amount: 99.0,
+      billing_cycle: 'yearly',
+      monthly_amount: 8.25,
+      yearly_amount: 99.0,
+      category: 'subscriptions_media',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Durch jährliche Zahlweise bereits günstiger als Einzelmonate.',
+      estimated_monthly_saving: 0.0,
+    },
+    {
+      name: 'Privathaftpflicht',
+      raw_amount: 66.0,
+      billing_cycle: 'yearly',
+      monthly_amount: 5.5,
+      yearly_amount: 66.0,
+      category: 'insurance_finance',
+      is_subscription: true,
+      optimization_flag: 'ok',
+      saving_tip: 'Unverzichtbarer Basisschutz zu fairem Jahresbeitrag.',
+      estimated_monthly_saving: 0.0,
+    },
+  ],
+  top_recommendations: [
+    'Kündige oder pausiere das kaum genutzte Fitnessstudio-Abo – allein das spart bis zu 420 € bis 658 € im Jahr.',
+    'Prüfe deinen realen mobilen Datenverbrauch und wechsle vom 44,95-€-Unlimited-Vertrag in einen passenden 20-€-Tarif (ca. 300 € Ersparnis/Jahr).',
+    'Rotiere Video-Streaming-Abos (Netflix & Disney+) monatsweise nach Bedarf statt beide ganzjährig parallel laufen zu lassen.',
+    'Plane einmal jährlich im Herbst 20 Minuten für den Tarifcheck bei Strom und Kfz-Versicherung ein.',
+  ],
+};

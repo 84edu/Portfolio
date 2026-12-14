@@ -1,14 +1,6 @@
-"""Preliminary bounded request schemas for Tools 3-5 stub endpoints."""
+"""Preliminary bounded request schemas for Tools 4-5 stub endpoints."""
 
 from pydantic import BaseModel, ConfigDict, Field
-
-
-class CostsAnalyzeStubRequest(BaseModel):
-    """Bounded request contract for Tool 3: Expense & Subscription Mirror."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    raw_expenses: str = Field(..., min_length=5, max_length=3000)
 
 
 class ExcusesGenerateStubRequest(BaseModel):

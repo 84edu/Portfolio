@@ -82,18 +82,34 @@ export const TOOLS = [
     cardHeading: 'Haushalts- & Abo-Kosten-Spiegel',
     cardText:
       'Ordnet monatliche Fixkosten und Abonnements übersichtlich in Kategorien, berechnet Gesamtsummen exakt nach und zeigt Sparpotenziale.',
-    badges: ['In Kürze', 'Hybrid KI + Python', 'Zero-Storage'],
+    badges: ['Live testbar', 'Hybrid KI + Python', 'Abo-Spiegel', 'Zero-Storage'],
     title: 'Haushalts- & Abo-Kosten-Spiegel',
     subtitle:
-      'Kategorisiert laufende Ausgaben, rechnet Summen deterministisch in Python nach und hebt realistische Einsparpotenziale hervor.',
+      'Gib laufende Ausgaben und Abos frei ein: Das Sprachmodell strukturiert die Posten, während Python alle Monats-, Jahres- und Kategorie-Summen centgenau berechnet.',
     endpoint: 'POST /api/costs/analyze',
-    isLive: false,
+    isLive: true,
     iconName: 'PieChart',
-    previewFeatures: [
-      'Hybride Logik: Das Sprachmodell strukturiert Positionen, Python berechnet alle Summen exakt ohne Rechenfehler',
-      '100 % flüchtige Verarbeitung im Arbeitsspeicher – keinerlei Speicherung von Finanzdaten',
-      'Klare Aufschlüsselung nach Fixkosten-Kategorien mit konkreten Optimierungsimpulsen',
-    ],
+    underTheHood: {
+      stack: [
+        'Hybride Architektur: Semantische KI-Extraktion kombiniert mit einer deterministischen Python-Finanzlogik (keine Rechenfehler durch das Sprachmodell)',
+        'Backend: FastAPI + Pydantic v2 mit Constrained-JSON-Decoding (responseJsonSchema) für verlässliche Kategorien und Zahlungsintervalle',
+        'Frontend: React 19 mit interaktivem Abo-/Sparpotenzial-Filter, KPI-Übersicht und lokaler sessionStorage-Verwaltung',
+      ],
+      promptStrategy:
+        'Die unstrukturierte Ausgabenliste wird isoliert in <expenses>-Tags übergeben. Das Sprachmodell extrahiert ausschließlich Einzelbeträge, Intervalle (monatlich, quartalsweise, jährlich), Kategorien und Spartipps – sämtliche Umrechnungen, Prozentanteile, Fixkosten-Quoten und Gesamtsummen berechnet anschließend Python exakt nach.',
+      schemaPreview: `{
+  "summary": "Kurzfazit auf Deutsch",
+  "totals": { "total_monthly": 0.0, "total_yearly": 0.0, "subscriptions_monthly": 0.0, "subscription_count": 0, "potential_yearly_savings": 0.0, "income_ratio_percent": null },
+  "category_breakdown": [{ "category": "...", "label": "...", "monthly_total": 0.0, "share_percent": 0.0 }],
+  "items": [{ "name": "...", "billing_cycle": "monthly | quarterly | yearly", "monthly_amount": 0.0, "is_subscription": true, "optimization_flag": "ok | review | high_potential", "saving_tip": "..." }],
+  "top_recommendations": ["..."]
+}`,
+      guardrails: [
+        'DSGVO & Finanz-Privatsphäre: 100 % flüchtige Verarbeitung ohne Datenbank, ohne Cookies und ohne Server-Logging sensibler Haushaltszahlen.',
+        'Mathematische Verlässlichkeit: Einspar-Schätzungen werden pro Posten gegen die reale Monatsbelastung gedeckelt (Clamping) und centgenau aggregiert.',
+        'Kosten- & Missbrauchsschutz: Strikte Eingabelimits, Token-Obergrenzen, harter Request-Timeout und IP-Rate-Limiting.',
+      ],
+    },
   },
   {
     id: 'excuses',
