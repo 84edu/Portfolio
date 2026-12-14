@@ -118,18 +118,34 @@ export const TOOLS = [
     cardHeading: 'Entscheidungs- & Ausreden-Generator',
     cardText:
       'Kombiniert feste Regelvorgaben mit kreativer KI-Formulierung für humorvolle Alltagsausreden und charmante Entscheidungshilfen.',
-    badges: ['In Kürze', 'Regel + LLM', 'Prompt-Steering'],
-    title: 'Absurder Entscheidungs- & Ausreden-Generator',
+    badges: ['Live testbar', 'Regel-Engine + LLM', 'Temperature-Steering', 'Pydantic v2'],
+    title: 'Entscheidungs- & Ausreden-Generator',
     subtitle:
-      'Unterhaltsamer Regel- und KI-Generator für originelle Alltagsausreden mit steuerbarem Absurditätsgrad.',
+      'Wähle zwischen kreativer Ausrede und charmanter Entscheidungshilfe: Eine Python-Regel-Engine steuert Absurditätsgrad, Tonfall und LLM-Temperature dynamisch von seriös (0.25) bis filmreif (0.95).',
     endpoint: 'POST /api/excuses/generate',
-    isLive: false,
+    isLive: true,
     iconName: 'Wand2',
-    previewFeatures: [
-      'Verbindung aus deterministischen Regel-Constraints und kontrollierter LLM-Kreativität',
-      'Enge Eingabe- und Token-Grenzen für schnelle Antworten bei minimalen Kosten',
-      'Praxisbeispiel für sauberes Persona- und Temperature-Steering',
-    ],
+    underTheHood: {
+      stack: [
+        'Regel- & Parameter-Steering: Deterministisches Python-Regelwerk übersetzt den gewählten Absurditätsgrad (1–5) in exakte Prompt-Constraints und dynamische LLM-Temperatures (0.25 bis 0.95)',
+        'Backend: FastAPI + Pydantic v2 mit nativem Constrained-JSON-Decoding (responseJsonSchema) und kalibrierter Glaubwürdigkeits-Spanne',
+        'Frontend: React 19 mit Dual-Modus (Ausrede vs. Entscheidung), 1-Klick-Schnellideen, Kopierfunktionen und sessionStorage-Persistenz',
+      ],
+      promptStrategy:
+        'Die Alltagssituation wird isoliert in <situation>-Tags übergeben. Sicherheitsregeln schließen schädliche, medizinische oder unrechtmäßige Ausreden strikt aus; zusätzlich liefert das Modell neben der humorvollen Hauptantwort immer einen Rückfragen-Konter sowie eine bodenständige, real nutzbare Notfall-Alternative.',
+      schemaPreview: `{
+  "headline": "Pointierte Überschrift / Urteil",
+  "primary_text": "Versandfertige Nachricht oder Begründung",
+  "backup_followup": { "critical_question": "...", "smooth_reply": "..." },
+  "safer_alternative": "Seriöse, alltagssichere Alternative",
+  "rule_engine": { "mode": "excuse | decision", "absurdity_level": 1..5, "applied_temperature": 0.25..0.95, "credibility_score": 0..100, "applied_constraints": ["..."] }
+}`,
+      guardrails: [
+        'DSGVO & Stateless: Keine Datenbank, keine Cookies und keinerlei serverseitige Speicherung deiner Eingaben.',
+        'Inhaltliche Leitplanken: Harmloser, arbeitsplatztauglicher Humor ohne riskante oder unlautere Ratschläge.',
+        'Kosten- & Missbrauchsschutz: Strikte Zeichenbegrenzung (max. 1.000 Zeichen), enges Output-Token-Limit (900 Tokens), Request-Timeout und IP-Rate-Limiting.',
+      ],
+    },
   },
   {
     id: 'story',

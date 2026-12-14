@@ -11,6 +11,7 @@ import BackToTopButton from './components/BackToTopButton.jsx';
 import ComingSoonToolView from './components/ComingSoonToolView.jsx';
 import ContentToolView from './components/ContentToolView.jsx';
 import CostsToolView from './components/CostsToolView.jsx';
+import ExcusesToolView from './components/ExcusesToolView.jsx';
 import HrToolView from './components/HrToolView.jsx';
 import { TOOLS } from './data/toolsConfig.js';
 
@@ -74,6 +75,9 @@ export default function App() {
     }
     if (activeTool.id === 'costs') {
       return <CostsToolView tool={activeTool} />;
+    }
+    if (activeTool.id === 'excuses') {
+      return <ExcusesToolView tool={activeTool} />;
     }
     return (
       <ComingSoonToolView
