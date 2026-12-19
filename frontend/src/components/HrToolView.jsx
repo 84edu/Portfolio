@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { HR_SAMPLE_INPUT, HR_SAMPLE_RESULT, HR_SAMPLE_ROLE_FOCUS } from '../data/hrSample.js';
 import { postJson } from '../services/api.js';
+import ToolDisclaimerNote from './ToolDisclaimerNote.jsx';
 import UnderTheHoodPanel from './UnderTheHoodPanel.jsx';
 
 const STORAGE_KEY = 'portfolio_hub_hr_state_v1';
@@ -331,6 +332,9 @@ export default function HrToolView({ tool }) {
               </button>
             </div>
           </div>
+
+          {/* Tool-specific Input & Legal Disclaimer inside the Tool Card */}
+          <ToolDisclaimerNote text={tool.inputDisclaimer} variant="input" />
         </form>
 
         {/* Cold-Start Transparency Notice (>3 seconds) */}
@@ -364,7 +368,10 @@ export default function HrToolView({ tool }) {
 
       {/* Analysis Results Dashboard */}
       {result && (
-        <div ref={resultsRef} className="mt-10 space-y-8 scroll-mt-24">
+        <div ref={resultsRef} className="mt-10 space-y-6 scroll-mt-24">
+          {/* Mandatory Legal Disclaimer right above Results */}
+          <ToolDisclaimerNote text={tool.resultDisclaimer} variant="result" />
+
           {/* Result Origin Indicator */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] px-5 py-3.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">
@@ -415,7 +422,7 @@ export default function HrToolView({ tool }) {
                   value: result.score_breakdown?.specificity ?? 0,
                 },
                 {
-                  label: 'AGG-Konformität & Bias-Freiheit',
+                  label: 'Inklusivität & Bias-Sensibilität',
                   value: result.score_breakdown?.inclusivity ?? 0,
                 },
                 {
@@ -569,7 +576,7 @@ export default function HrToolView({ tool }) {
               {/* 4. Badges */}
               <div className="flex flex-wrap gap-2">
                 <span className="cd-badge">Direkt übernehmbar</span>
-                <span className="cd-badge">AGG-konform</span>
+                <span className="cd-badge">Bias-reduziert &amp; inklusiv</span>
                 <span className="cd-badge">Klare Rollenbeschreibung</span>
               </div>
             </div>

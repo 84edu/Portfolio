@@ -77,7 +77,7 @@ export const HR_SAMPLE_RESULT = {
   ],
   actionable_tips: [
     'Ersetze Fantasie-Titel („Rockstar / Ninja“) durch standardisierte Rollenbezeichnungen, nach denen Kandidat:innen tatsächlich suchen.',
-    'Streiche alle Hinweise auf Alter („junges Team“, „Digital Native“) und Herkunft („Muttersprache“) für rechtssichere AGG-Konformität.',
+    'Streiche alle Hinweise auf Alter („junges Team“, „Digital Native“) und Herkunft („Muttersprache“), um typische AGG-Risiken zu reduzieren.',
     'Teile die Technik-Liste in maximal 4 echte Must-haves und 2–3 optionale Nice-to-haves auf.',
     'Nenne konkrete Engineering-Benefits (z. B. Weiterbildungsbudget, Remote-Anteil, Gehaltsband) statt Selbstverständlichkeiten wie pünktlicher Gehaltszahlung.',
   ],

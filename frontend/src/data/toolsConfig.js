@@ -9,6 +9,12 @@ export const TOOLS = [
     cardText:
       'Prüft Stellentexte auf leere Floskeln, unklare Anforderungen und AGG-/Bias-Risiken und schlägt sofort bessere Formulierungen vor.',
     badges: ['Live testbar', 'FastAPI', 'Google Gemini', 'Pydantic v2'],
+    cardDisclaimer:
+      'Unverbindliche KI-Demo – stellt keine Rechtsberatung (insb. nicht nach dem AGG) dar.',
+    inputDisclaimer:
+      'Rechtlicher & Datenschutz-Hinweis: Bitte gib keine vertraulichen Unternehmensdaten oder personenbezogenen Daten echter Bewerber:innen ein. Dieses Tool dient ausschließlich zu Demonstrationszwecken und stellt keine Rechtsberatung (insb. nach dem AGG oder Arbeitsrecht) dar.',
+    resultDisclaimer:
+      'Haftungsausschluss (Keine Rechtsberatung): Diese KI-generierte Auswertung und alle Formulierungsvorschläge dienen ausschließlich der technischen Demonstration. Sie stellen keine Rechtsberatung (insb. keine Prüfung auf AGG-Rechtssicherheit) dar, erfolgen ohne Gewähr auf Richtigkeit oder Vollständigkeit und ersetzen keine juristische Prüfung.',
     title: 'Stellenanzeigen- & Bias-Check',
     subtitle:
       'Lass eine Stellenanzeige automatisch auf Buzzwords, Unklarheiten und AGG-Risiken prüfen – inklusive konkreter Textverbesserungen.',
@@ -46,6 +52,12 @@ export const TOOLS = [
     cardText:
       'Erstellt aus einem Thema oder kurzen Stichpunkten eine strukturierte Gliederung samt Entwurf für Suchmaschinen und KI-Antwortsysteme.',
     badges: ['Live testbar', 'Multi-Stage Workflow', 'SEO & GEO', 'Python Quality-Gate'],
+    cardDisclaimer:
+      'Unverbindliche KI-Entwurfsdemo – Inhalte vor Veröffentlichung eigenverantwortlich prüfen.',
+    inputDisclaimer:
+      'Hinweis: Bitte gib keine vertraulichen Geschäftsgeheimnisse oder personenbezogenen Daten Dritter ein. Alle erzeugten Texte dienen als unverbindliche Entwurfs-Demonstration ohne Gewähr.',
+    resultDisclaimer:
+      'Haftungsausschluss (KI-Entwurf ohne Gewähr): Dieser Textentwurf sowie alle SEO- und GEO-Angaben wurden automatisiert durch KI generiert. Für sachliche Richtigkeit, Vollständigkeit sowie Marken-, Wettbewerbs- oder Urheberrechtsfreiheit wird keine Gewähr übernommen – bitte prüfe alle Inhalte vor einer Veröffentlichung eigenverantwortlich.',
     title: 'Strukturierter SEO- & GEO-Content-Workflow',
     subtitle:
       'Mehrstufiger Entwurfs-Generator: Erzeugt aus Thema und Stichpunkten eine Gliederung, einen ausgearbeiteten Entwurf sowie SEO-Metadaten und zitierfähige GEO-Antwortblöcke.',
@@ -83,6 +95,12 @@ export const TOOLS = [
     cardText:
       'Ordnet monatliche Fixkosten und Abonnements übersichtlich in Kategorien, berechnet Gesamtsummen exakt nach und zeigt Sparpotenziale.',
     badges: ['Live testbar', 'Hybrid KI + Python', 'Abo-Spiegel', 'Zero-Storage'],
+    cardDisclaimer:
+      'Unverbindliche KI-Orientierungsdemo – keine Finanz-, Steuer- oder Vertragsberatung.',
+    inputDisclaimer:
+      'Hinweis: Bitte gib keine Kontonummern, Vertragsnummern oder sensiblen Identitätsdaten ein. Dieses Tool ist eine unverbindliche Technologie-Demonstration und stellt keine Finanz-, Steuer-, Versicherungs- oder Rechtsberatung dar.',
+    resultDisclaimer:
+      'Haftungsausschluss (Keine Finanz- oder Vertragsberatung): Alle Kategorisierungen und Einspar-Impulse sind unverbindliche, KI-gestützte Orientierungswerte zu Demonstrationszwecken ohne Gewähr. Prüfe Kündigungsfristen, Tarifbedingungen und Versicherungsschutz vor Entscheidungen stets direkt in deinen Vertragsunterlagen.',
     title: 'Haushalts- & Abo-Kosten-Spiegel',
     subtitle:
       'Gib laufende Ausgaben und Abos frei ein: Das Sprachmodell strukturiert die Posten, während Python alle Monats-, Jahres- und Kategorie-Summen centgenau berechnet.',
@@ -119,6 +137,12 @@ export const TOOLS = [
     cardText:
       'Kombiniert feste Regelvorgaben mit kreativer KI-Formulierung für humorvolle Alltagsausreden und charmante Entscheidungshilfen.',
     badges: ['Live testbar', 'Regel-Engine + LLM', 'Temperature-Steering', 'Pydantic v2'],
+    cardDisclaimer:
+      'Humorvolle KI-Unterhaltungsdemo – keine ernsthafte Handlungs- oder Rechtsberatung.',
+    inputDisclaimer:
+      'Hinweis: Bitte keine Klarnamen oder vertraulichen Daten Dritter eingeben. Dieses Tool dient ausschließlich der unterhaltsamen Demonstration von Regel- und Prompt-Steering.',
+    resultDisclaimer:
+      'Hinweis (Unterhaltungs- & Tech-Demo): Die generierten Ausreden und Entscheidungen sind humorvolle, teils satirisch überspitzte KI-Texte zu Demonstrationszwecken ohne Gewähr – keine ernsthafte Handlungs- oder Rechtsberatung. Jede Verwendung im Alltag erfolgt auf eigene Verantwortung.',
     title: 'Entscheidungs- & Ausreden-Generator',
     subtitle:
       'Wähle zwischen kreativer Ausrede und charmanter Entscheidungshilfe: Eine Python-Regel-Engine steuert Absurditätsgrad, Tonfall und LLM-Temperature dynamisch von seriös (0.25) bis filmreif (0.95).',
@@ -155,6 +179,12 @@ export const TOOLS = [
     cardText:
       'Interaktives Krimi-Szenario, in dem deine Entscheidungen den Fall in maximal 4 bis 5 Spielzügen zu einem klaren Finale führen.',
     badges: ['Live testbar', 'Max. 5 Züge', 'Stateless State-Machine', 'Pydantic v2'],
+    cardDisclaimer:
+      'Rein fiktives KI-Textspiel zu Demonstrationszwecken ohne Realitätsbezug.',
+    inputDisclaimer:
+      'Hinweis: Bitte gib bei eigenen Szenarien oder Spielzügen keine echten Personendaten ein. Alle generierten Figuren, Orte und Handlungen sind rein fiktiv.',
+    resultDisclaimer:
+      'Hinweis (Fiktive KI-Simulation): Alle dargestellten Szenen, Figuren, Unternehmen und Vorfälle werden dynamisch durch KI als fiktives Spielszenario zu Demonstrationszwecken erzeugt. Etwaige Ähnlichkeiten mit realen Personen oder Unternehmen sind rein zufällig; alle Ausgaben erfolgen ohne Gewähr.',
     title: 'Interaktives Mini-Story- & Detektiv-Spiel',
     subtitle:
       'Spiele einen kompakten Tech-Krimi oder ein Krisen-Szenario: Deine Entscheidungen steuern den Verlauf über exakt fünf dramaturgisch geführte Runden bis zur definitiven Auflösung.',

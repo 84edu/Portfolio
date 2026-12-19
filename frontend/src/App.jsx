@@ -221,6 +221,11 @@ export default function App() {
 
                       {/* 3. Body Text */}
                       <p className="cd-body">{tool.cardText}</p>
+                      {tool.cardDisclaimer && (
+                        <p className="mt-3 text-xs text-[#64748b] italic">
+                          {tool.cardDisclaimer}
+                        </p>
+                      )}
                     </div>
 
                     {/* 4. Badges */}
@@ -313,7 +318,27 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#64748b]">
+          {/* Comprehensive Legal & AI Showcase Disclaimer */}
+          <div className="mt-8 pt-6 border-t border-[#e2e8f0] text-xs text-[#64748b] leading-relaxed space-y-1.5">
+            <div className="font-bold text-[#0f172a]">
+              Rechtlicher Hinweis &amp; Haftungsausschluss (KI-Demonstrationen)
+            </div>
+            <p>
+              Sämtliche Anwendungen auf <span className="font-medium text-[#0f172a]">tools.mohandeszadeh.com</span> sind
+              kostenlose, unverbindliche Technologie-Demonstrationen (Showcases). Alle Analysen,
+              Textentwürfe, Berechnungen und Spielszenarien werden automatisiert mithilfe
+              Künstlicher Intelligenz generiert und können unvollständig, ungenau oder fehlerhaft
+              sein. Die Ergebnisse stellen ausdrücklich keine Rechtsberatung (insbesondere nicht
+              nach dem RDG oder AGG), keine Finanz-, Steuer-, Versicherungs- oder
+              Unternehmensberatung dar und ersetzen keine fachkundige Prüfung im Einzelfall. Eine
+              Gewähr oder Haftung für Richtigkeit, Vollständigkeit, Aktualität oder Eignung der
+              generierten Inhalte ist – soweit gesetzlich zulässig – ausgeschlossen; jede Nutzung
+              und Weiterverwendung erfolgt auf eigene Verantwortung. Bitte gib keine vertraulichen
+              Geschäftsgeheimnisse oder sensiblen personenbezogenen Daten in die Formulare ein.
+            </p>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-[#e2e8f0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#64748b]">
             <span>© {new Date().getFullYear()} Behrooz Mohandeszadeh</span>
             <span>Python · FastAPI · Google Gemini · React</span>
           </div>

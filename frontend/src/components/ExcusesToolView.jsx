@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { EXCUSES_SAMPLES } from '../data/excusesSample.js';
 import { postJson } from '../services/api.js';
+import ToolDisclaimerNote from './ToolDisclaimerNote.jsx';
 import UnderTheHoodPanel from './UnderTheHoodPanel.jsx';
 
 const STORAGE_KEY = 'portfolio_hub_excuses_state_v1';
@@ -413,6 +414,8 @@ export default function ExcusesToolView({ tool }) {
               </button>
             </div>
           </div>
+
+          <ToolDisclaimerNote text={tool.inputDisclaimer} variant="input" />
         </form>
 
         {/* Cold-Start Transparency Notice (>3 seconds) */}
@@ -446,7 +449,9 @@ export default function ExcusesToolView({ tool }) {
 
       {/* Results Dashboard */}
       {result && (
-        <div ref={resultsRef} className="mt-10 space-y-8 scroll-mt-24">
+        <div ref={resultsRef} className="mt-10 space-y-6 scroll-mt-24">
+          <ToolDisclaimerNote text={tool.resultDisclaimer} variant="result" />
+
           {/* Result Origin Indicator */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] px-5 py-3.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">

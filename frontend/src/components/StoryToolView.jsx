@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { STORY_PRESETS, STORY_SAMPLE_STATE } from '../data/storySample.js';
 import { postJson } from '../services/api.js';
+import ToolDisclaimerNote from './ToolDisclaimerNote.jsx';
 import UnderTheHoodPanel from './UnderTheHoodPanel.jsx';
 
 const STORAGE_KEY = 'portfolio_hub_story_state_v1';
@@ -355,6 +356,8 @@ export default function StoryToolView({ tool }) {
                 </button>
               </div>
             </div>
+
+            <ToolDisclaimerNote text={tool.inputDisclaimer} variant="input" />
           </form>
 
           {isLoading && isSlowRequest && (
@@ -388,6 +391,8 @@ export default function StoryToolView({ tool }) {
       {/* Active Game Board */}
       {currentTurnData && (
         <div ref={boardRef} className="space-y-6 scroll-mt-24">
+          <ToolDisclaimerNote text={tool.resultDisclaimer} variant="result" />
+
           {/* Top Progress Bar & Reset Controls */}
           <div className="rounded-[12px] border border-[#e2e8f0] bg-[#f8fafc] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="space-y-2 flex-1">
